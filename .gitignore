@@ -1,0 +1,33 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+
+# JavaScript dependencies and caches
+**/node_modules/
+**/.vite/
+**/.npm/
+**/.playwright-cli/
+
+# Python environments and caches
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+*.py[cod]
+
+# Generated build and test output
+**/dist/
+**/build/
+**/coverage/
+*.log

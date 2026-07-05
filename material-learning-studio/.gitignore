@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+frontend/node_modules/
+frontend/dist/
+data/library/*.json
+data/projects/*
+data/uploads/
+!data/library/.gitkeep
+!data/projects/.gitkeep

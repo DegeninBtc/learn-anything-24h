@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>折页 · Product Launch</title>
+  <style>
+    :root {
+      --paper: #f6f1e8;
+      --paper-2: #fffaf2;
+      --navy: #17233d;
+      --navy-2: #21304d;
+      --ink: #31353e;
+      --muted: #737985;
+      --line: rgba(23, 35, 61, 0.14);
+      --coral: #ef6b50;
+      --coral-deep: #d7523a;
+      --sage: #76a08c;
+      --shadow: 0 32px 70px rgba(31, 35, 48, 0.16), 0 8px 20px rgba(31, 35, 48, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 1080px;
+      height: 1440px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--navy);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body {
+      position: relative;
+    }
+
+    html.compact-render,
+    html.compact-render body {
+      width: 798px;
+      height: 1064px;
+    }
+
+    html.compact-render .page {
+      transform: scale(0.7388888889);
+      transform-origin: left top;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(239, 107, 80, 0.12), transparent 17%),
+        radial-gradient(circle at 88% 78%, rgba(23, 35, 61, 0.08), transparent 22%),
+        repeating-linear-gradient(0deg, rgba(28, 35, 50, 0.025) 0, rgba(28, 35, 50, 0.025) 1px, transparent 1px, transparent 4px);
+      mix-blend-mode: multiply;
+    }
+
+    .page {
+      position: relative;
+      width: 1080px;
+      height: 1440px;
+      padding: 72px 66px 58px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .page::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(239, 107, 80, 0.15);
+      border-radius: 50%;
+      right: -245px;
+      bottom: 110px;
+      box-shadow:
+        0 0 0 70px rgba(239, 107, 80, 0.035),
+        0 0 0 138px rgba(23, 35, 61, 0.025);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 34px;
+      color: var(--navy);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex: 0 0 auto;
+    }
+
+    .rule {
+      width: 66px;
+      height: 4px;
+      margin-top: 52px;
+      background: var(--coral);
+      border-radius: 999px;
+    }
+
+    .headline {
+      max-width: 920px;
+      margin: 34px 0 0;
+      font-size: 73px;
+      line-height: 1.12;
+      letter-spacing: -3.2px;
+      font-weight: 800;
+    }
+
+    .headline.cover-title {
+      margin-top: 42px;
+      font-size: 78px;
+      line-height: 1.08;
+      letter-spacing: -4.5px;
+    }
+
+    .headline.compact {
+      font-size: 66px;
+    }
+
+    .accent {
+      color: var(--coral);
+    }
+
+    .subhead {
+      max-width: 880px;
+      margin: 24px 0 0;
+      color: var(--ink);
+      font-size: 29px;
+      line-height: 1.55;
+      font-weight: 550;
+      letter-spacing: -0.5px;
+    }
+
+    .micro {
+      color: var(--muted);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .browser-frame {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(23, 35, 61, 0.76);
+      border-radius: 28px;
+      background: #f8f4ec;
+      box-shadow: var(--shadow);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      height: 48px;
+      padding: 0 18px;
+      border-bottom: 1px solid rgba(23, 35, 61, 0.14);
+      background: linear-gradient(180deg, #6d7075, #555960);
+    }
+
+    .dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .dots span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .dots span:nth-child(1) {
+      background: #ff6d5e;
+    }
+
+    .dots span:nth-child(2) {
+      background: #f7c54a;
+    }
+
+    .dots span:nth-child(3) {
+      background: #45c86b;
+    }
+
+    .address {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44%;
+      height: 26px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      border-radius: 7px;
+      background: rgba(28, 30, 34, 0.32);
+      color: rgba(255, 255, 255, 0.82);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 24px;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    .browser-frame img {
+      display: block;
+      width: 100%;
+      height: calc(100% - 48px);
+      object-fit: cover;
+      object-position: center top;
+      background: var(--paper-2);
+    }
+
+    .frame-large {
+      width: 948px;
+      height: 590px;
+      margin-top: 54px;
+    }
+
+    .frame-tall {
+      width: 948px;
+      height: 645px;
+      margin-top: 42px;
+    }
+
+    .frame-medium {
+      width: 948px;
+      height: 520px;
+      margin-top: 42px;
+    }
+
+    .caption-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .caption-row .caption {
+      color: var(--ink);
+      font-size: 23px;
+      font-weight: 650;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      padding: 10px 16px;
+      border: 1px solid rgba(23, 35, 61, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 250, 242, 0.9);
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 650;
+      box-shadow: 0 8px 22px rgba(23, 35, 61, 0.06);
+    }
+
+    .chip.strong {
+      border-color: rgba(239, 107, 80, 0.25);
+      background: rgba(239, 107, 80, 0.11);
+      color: var(--coral-deep);
+    }
+
+    .page-number {
+      position: absolute;
+      z-index: 30;
+      right: 66px;
+      bottom: 44px;
+      color: var(--navy);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 27px;
+      font-weight: 750;
+      letter-spacing: 2px;
+    }
+
+    .page-number span {
+      color: #9a9da4;
+      font-size: 21px;
+      font-weight: 550;
+    }
+
+    .page-number i {
+      color: var(--coral);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    .cover-stage {
+      position: relative;
+      height: 670px;
+      margin-top: 48px;
+    }
+
+    .cover-stage .back {
+      position: absolute;
+      width: 700px;
+      height: 442px;
+      right: -12px;
+      top: 64px;
+      transform: rotate(2.5deg);
+      opacity: 0.98;
+    }
+
+    .cover-stage .front {
+      position: absolute;
+      width: 760px;
+      height: 482px;
+      left: 16px;
+      top: 178px;
+      transform: rotate(-1.2deg);
+    }
+
+    .cover-stage .stamp {
+      position: absolute;
+      z-index: 5;
+      right: 18px;
+      top: 555px;
+      padding: 12px 18px;
+      border: 1px solid rgba(23, 35, 61, 0.18);
+      border-radius: 999px;
+      background: rgba(246, 241, 232, 0.92);
+      color: var(--navy);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 26px rgba(23, 35, 61, 0.1);
+    }
+
+    .paper-curl {
+      position: absolute;
+      z-index: -1;
+      width: 230px;
+      height: 650px;
+      left: -92px;
+      bottom: -36px;
+      border-radius: 50% 0 0 50%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.98), rgba(242, 235, 222, 0.74) 62%, rgba(189, 180, 164, 0.28));
+      box-shadow: inset -16px 0 22px rgba(90, 82, 68, 0.08), 18px 6px 28px rgba(77, 69, 58, 0.09);
+      transform: rotate(-5deg);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric {
+      min-height: 105px;
+      padding: 19px 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .metric:last-child {
+      border-right: none;
+    }
+
+    .metric b {
+      display: block;
+      color: var(--navy);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 31px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 11px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 42px;
+    }
+
+    .duo .browser-frame {
+      width: 463px;
+      height: 555px;
+      border-radius: 24px;
+    }
+
+    .duo .browser-frame img {
+      object-fit: cover;
+      object-position: 44% top;
+    }
+
+    .duo-card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 750;
+    }
+
+    .duo-card-title::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      background: var(--coral);
+      border-radius: 999px;
+    }
+
+    .quote {
+      margin-top: 36px;
+      padding: 22px 0 0 28px;
+      border-left: 4px solid var(--coral);
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.9fr;
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .output-grid .browser-frame {
+      width: auto;
+      height: 610px;
+    }
+
+    .output-grid .browser-frame img {
+      object-position: center top;
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 610px;
+      padding: 38px 32px;
+      border: 1px solid rgba(23, 35, 61, 0.14);
+      border-radius: 28px;
+      background: rgba(255, 250, 242, 0.78);
+      box-shadow: 0 18px 48px rgba(23, 35, 61, 0.08);
+    }
+
+    .side-panel .big {
+      color: var(--navy);
+      font-size: 39px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .side-panel .list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .side-panel .list div {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 650;
+    }
+
+    .side-panel .list div::before {
+      content: "✓";
+      margin-right: 11px;
+      color: var(--sage);
+      font-weight: 900;
+    }
+
+    .flow-stage {
+      position: relative;
+      height: 760px;
+      margin-top: 52px;
+    }
+
+    .flow-line {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 320px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--coral), rgba(239, 107, 80, 0.22));
+    }
+
+    .flow-line::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -7px;
+      width: 16px;
+      height: 16px;
+      border-top: 3px solid var(--coral);
+      border-right: 3px solid var(--coral);
+      transform: rotate(45deg);
+    }
+
+    .flow-nodes {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 262px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .flow-node b {
+      display: grid;
+      place-items: center;
+      width: 78px;
+      height: 78px;
+      border: 2px solid rgba(23, 35, 61, 0.14);
+      border-radius: 50%;
+      background: var(--paper-2);
+      color: var(--navy);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 23px;
+      box-shadow: 0 12px 26px rgba(23, 35, 61, 0.11);
+    }
+
+    .flow-node:nth-child(1) b,
+    .flow-node:nth-child(6) b {
+      border-color: rgba(239, 107, 80, 0.4);
+      background: var(--coral);
+      color: white;
+    }
+
+    .flow-node span {
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .mini-screens {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .mini-screen {
+      overflow: hidden;
+      height: 225px;
+      border: 1px solid rgba(23, 35, 61, 0.2);
+      border-radius: 18px;
+      background: var(--paper-2);
+      box-shadow: 0 16px 34px rgba(23, 35, 61, 0.11);
+    }
+
+    .mini-screen img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .launch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 30px;
+      padding: 12px 17px;
+      border: 1px solid rgba(118, 160, 140, 0.32);
+      border-radius: 999px;
+      background: rgba(118, 160, 140, 0.12);
+      color: #497662;
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+    }
+
+    .launch-badge::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 5px rgba(118, 160, 140, 0.14);
+    }
+
+    .frame-input img {
+      object-position: center 16%;
+    }
+
+    .frame-overview img {
+      object-position: center top;
+    }
+
+    .frame-journey img {
+      object-position: center top;
+    }
+
+    .frame-concepts img {
+      object-position: center top;
+    }
+
+    .frame-tutor img {
+      object-position: center top;
+    }
+
+    .frame-output img {
+      object-position: 52% top;
+    }
+  </style>
+</head>
+<body>
+  <main id="page" class="page" aria-label="折页产品发布图"></main>
+
+  <script>
+    const total = 10;
+    const query = new URLSearchParams(location.search);
+    const page = Math.min(total, Math.max(1, Number(query.get("page") || 1)));
+    if (query.get("compact") === "1") document.documentElement.classList.add("compact-render");
+    const raw = "raw/";
+
+    const browser = (image, className = "", address = "zheye.local") => `
+      <div class="browser-frame ${className}">
+        <div class="browser-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="address">${address}</div>
+        </div>
+        <img src="${raw}${image}" alt="" />
+      </div>`;
+
+    const topBlock = (index, label) => `
+      <div class="eyebrow">PRODUCT RELEASE · ${String(index).padStart(2, "0")} · ${label}</div>
+      <div class="rule"></div>`;
+
+    const number = (index) => `
+      <div class="page-number">${String(index).padStart(2, "0")} <i>/</i> <span>${String(total).padStart(2, "0")}</span></div>`;
+
+    const pages = {
+      1: `
+        ${topBlock(1, "SHIP")}
+        <h1 class="headline cover-title">这次不是概念图。<br><span class="accent">整套系统，<br>真的跑起来了。</span></h1>
+        <p class="subhead">折页 × 24h 学习站｜从一份材料，到一条能学、能练、能验证、能交付的完整路径。</p>
+        <section class="cover-stage">
+          <div class="paper-curl"></div>
+          ${browser("5173-dashboard-desktop.png", "back", "learn.zheye.local")}
+          ${browser("5174-home-desktop-new.png", "front", "studio.zheye.local")}
+          <div class="stamp">MATERIAL → MASTERY</div>
+        </section>
+        ${number(1)}`,
+
+      2: `
+        ${topBlock(2, "INPUT")}
+        <h1 class="headline">第一步，<span class="accent">只需放进材料。</span></h1>
+        <p class="subhead">PDF、EPUB、Word、Markdown、网页，都从同一个入口进入。</p>
+        ${browser("5174-home-desktop-new.png", "frame-large frame-input", "studio.zheye.local / new")}
+        <div class="chips">
+          <span class="chip strong">自动选择</span>
+          <span class="chip">离线生成</span>
+          <span class="chip">AI 精读</span>
+          <span class="chip">原文出处可追溯</span>
+        </div>
+        ${number(2)}`,
+
+      3: `
+        ${topBlock(3, "COMPILE")}
+        <h1 class="headline compact">它不是摘要生成器。<br><span class="accent">它会编译出一座学习网站。</span></h1>
+        <p class="subhead">同一份材料，被拆成结构、路线、概念、练习、测验与出处。</p>
+        ${browser("5174-project-overview-desktop.png", "frame-medium frame-overview", "studio.zheye.local / material")}
+        <div class="metrics">
+          <div class="metric"><b>12</b><span>章节单元</span></div>
+          <div class="metric"><b>10</b><span>核心概念</span></div>
+          <div class="metric"><b>16</b><span>学习动作</span></div>
+          <div class="metric"><b>1</b><span>独立网页</span></div>
+        </div>
+        ${number(3)}`,
+
+      4: `
+        ${topBlock(4, "TODAY")}
+        <h1 class="headline">打开以后，先回答一件事：<br><span class="accent">今天学什么？</span></h1>
+        <p class="subhead">不把整本书砸给你。一次只推进一个动作，并留下可检查的证据。</p>
+        ${browser("5173-dashboard-desktop.png", "frame-tall", "learn.zheye.local / today")}
+        <div class="caption-row">
+          <div class="caption">今日一事 · 清晰入口 · 可见进度</div>
+          <div class="micro">FOCUS OVER VOLUME</div>
+        </div>
+        ${number(4)}`,
+
+      5: `
+        ${topBlock(5, "JOURNEY")}
+        <h1 class="headline compact">把 24 小时，拆成一条<br><span class="accent">看得见的修习路径。</span></h1>
+        <p class="subhead">六次跃迁，二十一次会话。每一步都知道在练什么、要交什么。</p>
+        ${browser("5173-journey-desktop.png", "frame-tall frame-journey", "learn.zheye.local / journey")}
+        <div class="chips">
+          <span class="chip strong">抓主旨</span>
+          <span class="chip">理结构</span>
+          <span class="chip">拆概念</span>
+          <span class="chip">做迁移</span>
+          <span class="chip">出一页</span>
+          <span class="chip">复盘演练</span>
+        </div>
+        ${number(5)}`,
+
+      6: `
+        ${topBlock(6, "MAP")}
+        <h1 class="headline">概念不是孤岛。<br><span class="accent">关系，才是理解。</span></h1>
+        <p class="subhead">点击任一节点，就能同时看到定义、误读、实例与相关资料。</p>
+        ${browser("5173-concepts-desktop.png", "frame-tall frame-concepts", "learn.zheye.local / concepts")}
+        <div class="caption-row">
+          <div class="caption">概念图谱 + 右侧解释面板</div>
+          <div class="micro">10 CORE CONCEPTS</div>
+        </div>
+        ${number(6)}`,
+
+      7: `
+        ${topBlock(7, "PROVE")}
+        <h1 class="headline compact">不是“我好像懂了”。<br><span class="accent">而是，拿出证据。</span></h1>
+        <p class="subhead">先练成作品，再闭卷验证。理解必须经得起检查。</p>
+        <section class="duo">
+          <div>
+            ${browser("5173-practice-desktop.png", "", "learn.zheye.local / practice")}
+            <div class="duo-card-title">刻意练习 · 做出可检查的作品</div>
+          </div>
+          <div>
+            ${browser("5173-mastery-desktop.png", "", "learn.zheye.local / mastery")}
+            <div class="duo-card-title">掌握度考试 · 用证据过关</div>
+          </div>
+        </section>
+        <div class="quote">收藏不是完成。能够复述、迁移、作答和交付，才算真正学会。</div>
+        ${number(7)}`,
+
+      8: `
+        ${topBlock(8, "GROUND")}
+        <h1 class="headline">每一次问答，<br><span class="accent">都必须回到资料。</span></h1>
+        <p class="subhead">系统先给 AI 一张资料索引：主旨读哪里，概念读哪里，错题又该回到哪里。</p>
+        ${browser("5173-codex-tutor-desktop.png", "frame-tall frame-tutor", "learn.zheye.local / tutor")}
+        <div class="caption-row">
+          <div class="caption">资料索引 · 回答规则 · 学习教练提示词</div>
+          <div class="micro">SOURCE-GROUNDED</div>
+        </div>
+        ${number(8)}`,
+
+      9: `
+        ${topBlock(9, "OUTPUT")}
+        <h1 class="headline compact">学完，不止打一个勾。<br><span class="accent">还要做出一件作品。</span></h1>
+        <p class="subhead">把理解压缩成一页能讲、能改、能分享的最终成果。</p>
+        <section class="output-grid">
+          ${browser("5173-output-desktop.png", "frame-output", "learn.zheye.local / output")}
+          <aside class="side-panel">
+            <div>
+              <div class="micro">FINAL DELIVERABLE</div>
+              <div class="big">把“看过”<br>变成“会讲、会用”</div>
+            </div>
+            <div class="list">
+              <div>一句话主旨</div>
+              <div>章节故事线</div>
+              <div>关键概念</div>
+              <div>现实迁移</div>
+              <div>一页成品</div>
+            </div>
+          </aside>
+        </section>
+        ${number(9)}`,
+
+      10: `
+        ${topBlock(10, "CLOSED LOOP")}
+        <div class="launch-badge">FULL PRODUCT LOOP · LIVE</div>
+        <h1 class="headline cover-title">从材料进入，<br>到成果离开。<br><span class="accent">这一次，闭环真的完整了。</span></h1>
+        <p class="subhead">一个入口，一座学习站，一条从理解走向掌握的路。</p>
+        <section class="flow-stage">
+          <div class="flow-line"></div>
+          <div class="flow-nodes">
+            <div class="flow-node"><b>01</b><span>材料<br>进入</span></div>
+            <div class="flow-node"><b>02</b><span>结构<br>生成</span></div>
+            <div class="flow-node"><b>03</b><span>路径<br>推进</span></div>
+            <div class="flow-node"><b>04</b><span>练习<br>验证</span></div>
+            <div class="flow-node"><b>05</b><span>资料<br>对话</span></div>
+            <div class="flow-node"><b>06</b><span>成果<br>交付</span></div>
+          </div>
+          <div class="mini-screens">
+            <div class="mini-screen"><img src="${raw}5174-home-desktop-new.png" alt="" /></div>
+            <div class="mini-screen"><img src="${raw}5173-concepts-desktop.png" alt="" /></div>
+            <div class="mini-screen"><img src="${raw}5173-output-desktop.png" alt="" /></div>
+          </div>
+        </section>
+        ${number(10)}`
+    };
+
+    const root = document.getElementById("page");
+    root.dataset.page = String(page);
+    root.innerHTML = pages[page];
+  </script>
+</body>
+</html>

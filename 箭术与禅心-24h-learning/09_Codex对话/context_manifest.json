@@ -1,0 +1,32 @@
+{
+  "topic": "箭术与禅心",
+  "project_type": "learn-anything-24h",
+  "how_to_use": "Ask Codex to read this manifest first, then inspect the listed project files before answering.",
+  "priority_files": [
+    "README.md",
+    "01_学习目标/success_criteria.md",
+    "04_学习地图/skill_tree.md",
+    "05_练习任务/beginner_tasks.md",
+    "07_Agent提示词/learning_coach_prompt.md",
+    "09_Codex对话/source_index.md"
+  ],
+  "database_files": [
+    "03_知识数据库/concepts.csv",
+    "03_知识数据库/examples.csv",
+    "03_知识数据库/exercises.csv",
+    "03_知识数据库/mistakes.csv",
+    "03_知识数据库/questions.csv",
+    "03_知识数据库/resources.csv"
+  ],
+  "rag_files": [
+    "06_RAG资料/rag_sources.md",
+    "06_RAG资料/source_metadata.md",
+    "06_RAG资料/rag_rules.md"
+  ],
+  "rules": [
+    "Prefer project files over general memory.",
+    "Separate facts, inferences, and advice.",
+    "Say you do not know when project files do not contain enough evidence.",
+    "Turn answers into small practice tasks whenever possible."
+  ]
+}
