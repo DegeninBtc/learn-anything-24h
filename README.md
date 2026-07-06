@@ -68,6 +68,14 @@ npm run dev
 
 这个示例网站包含学习旅程、概念图谱、全文搜索、练习、测验、闪卡、成果编辑、掌握度统计和本地进度保存。详细说明见[示例项目 README](箭术与禅心-24h-learning/README.md)。
 
+## RedSkill
+
+[`learn24h-studio`](redskill/learn24h-studio/SKILL.md) 将这套完整流程封装成可安装的 Agent Skill：它可以把任意主题或材料转化为包含资料审计、24 小时路线、主动练习、测验、最终作品和本地学习网站的学习项目。
+
+- Skill 名称：`Learn24h`
+- Skill ID：`learn24h-studio`
+- 小红书 RedSkill 上传文件：`redskill/learn24h-studio/SKILL.md`
+
 ## 可选：连接 AI
 
 ```powershell
@@ -92,6 +100,7 @@ LLM_MODEL=你的模型名
 ├─ material-learning-studio/       # 材料导入与学习网站生成器
 ├─ 箭术与禅心-24h-learning/         # 一套完整的 24 小时学习示例
 ├─ research/                       # 示例生成使用的研究数据
+├─ redskill/                       # 可上传与安装的 Agent Skill
 └─ 小红书图文/                      # 产品介绍、发布图与制作记录
 ```
 
